@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Review Invoice — Invoice Ninja Creator</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <h1>Invoice Ninja Creator</h1>
+    <span class="header-badge">Review</span>
+  </header>
+
+  <div class="page-wrapper">
+
+    <!-- Progress bar -->
+    <div class="progress-bar">
+      <div class="progress-step done">✓ Invoice Details</div>
+      <div class="progress-step active">2. Review & Confirm</div>
+    </div>
+
+    <!-- Alerts -->
+    <div class="alert alert--success" id="successAlert"></div>
+    <div class="alert alert--error" id="errorAlert"></div>
+
+    <!-- Client -->
+    <div class="card">
+      <p class="card-title">Client Information</p>
+      <div class="review-row">
+        <span class="review-label">Client Name</span>
+        <span class="review-value" id="r-clientName">—</span>
+      </div>
+      <div class="review-row">
+        <span class="review-label">Client Email</span>
+        <span class="review-value" id="r-clientEmail">—</span>
+      </div>
+      <div class="review-row">
+        <span class="review-label">Technician</span>
+        <span class="review-value" id="r-technician">—</span>
+      </div>
+    </div>
+
+    <!-- Service -->
+    <div class="card">
+      <p class="card-title">Service Details</p>
+      <div class="review-row">
+        <span class="review-label">Service Type</span>
+        <span class="review-value" id="r-serviceType">—</span>
+      </div>
+      <div class="review-row">
+        <span class="review-label">Duration / Qty</span>
+        <span class="review-value" id="r-quantity">—</span>
+      </div>
+      <div class="review-row" id="r-tripFeeRow">
+        <span class="review-label">Trip Fee</span>
+        <span class="review-value" id="r-tripFee">—</span>
+      </div>
+    </div>
+
+    <!-- Add-ons -->
+    <div class="card" id="r-addonsCard">
+      <p class="card-title">Add-Ons</p>
+      <div id="r-addonsList"></div>
+    </div>
+
+    <!-- Notes -->
+    <div class="card" id="r-notesCard">
+      <p class="card-title">Notes</p>
+      <p id="r-notes" style="font-size:0.95rem; color:#565f72;"></p>
+    </div>
+
+    <!-- Total -->
+    <div class="card">
+      <p class="card-title">Invoice Total</p>
+      <div id="r-lineItems"></div>
+      <div class="review-total">
+        <span>Estimated Total</span>
+        <span id="r-total">$0.00</span>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="form-actions">
+      <a href="index.html" class="btn btn--outline">← Edit Invoice</a>
+      <button class="btn btn--success" id="submitBtn">
+        Submit & Send Invoice ✓
+      </button>
+    </div>
+
+  </div>
+
+  <footer class="site-footer">
+    Invoice Ninja Creator &mdash; Internal Tool
+  </footer>
+
+  <script src="js/review.js"></script>
+</body>
+</html>

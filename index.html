@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Invoice — Invoice Ninja Creator</title>
+  <meta name="description" content="Quickly create and send invoices via Invoice Ninja.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <h1>Invoice Ninja Creator</h1>
+    <span class="header-badge">New Invoice</span>
+  </header>
+
+  <div class="page-wrapper">
+
+    <!-- Progress bar -->
+    <div class="progress-bar">
+      <div class="progress-step active">1. Invoice Details</div>
+      <div class="progress-step">2. Review & Confirm</div>
+    </div>
+
+    <!-- Alert -->
+    <div class="alert alert--error" id="formAlert"></div>
+
+    <form id="invoiceForm" novalidate>
+
+      <!-- Client -->
+      <div class="card">
+        <p class="card-title">Client Information</p>
+
+        <div class="form-group">
+          <label for="clientSearch">Client Name <span class="required">*</span></label>
+          <div class="autocomplete-wrapper">
+            <input type="text" id="clientSearch" placeholder="Start typing a client name..." autocomplete="off">
+            <div class="autocomplete-list" id="autocompleteList"></div>
+          </div>
+          <div class="field-error" id="clientError">Please select a client.</div>
+          <input type="hidden" id="clientId">
+          <input type="hidden" id="clientEmail">
+        </div>
+
+        <div class="form-group">
+          <label for="technicianSelect">Technician <span class="required">*</span></label>
+          <select id="technicianSelect">
+            <option value="">— Select technician —</option>
+            <option value="John Smith">John Smith</option>
+            <option value="Maria Garcia">Maria Garcia</option>
+            <option value="David Lee">David Lee</option>
+            <option value="Sarah Johnson">Sarah Johnson</option>
+          </select>
+          <div class="field-error" id="technicianError">Please select a technician.</div>
+        </div>
+      </div>
+
+      <!-- Service Type -->
+      <div class="card">
+        <p class="card-title">Service Type</p>
+
+        <div class="form-group">
+          <div class="radio-group">
+            <div class="radio-option">
+              <input type="radio" name="serviceType" id="serviceOnsite" value="onsite">
+              <label for="serviceOnsite">🏠 On-Site</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="serviceType" id="serviceRemote" value="remote">
+              <label for="serviceRemote">💻 Remote</label>
+            </div>
+          </div>
+          <div class="field-error" id="serviceError">Please select a service type.</div>
+        </div>
+
+        <!-- Quantity (shown for both, label changes) -->
+        <div class="form-group hidden" id="quantityGroup">
+          <label for="quantity" id="quantityLabel">Duration</label>
+          <div class="qty-control">
+            <input type="number" id="quantity" min="1" value="1">
+          </div>
+          <p class="qty-hint" id="quantityHint"></p>
+          <div class="field-error" id="quantityError">Please enter a valid quantity.</div>
+        </div>
+
+        <!-- Trip Fee (On-Site only) -->
+        <div class="form-group hidden" id="tripFeeGroup">
+          <label for="tripFee">Trip Fee <span class="required">*</span></label>
+          <select id="tripFee">
+            <option value="">— Select trip fee —</option>
+            <option value="trip_standard" data-price="25.00">Standard Trip Fee — $25.00</option>
+            <option value="trip_extended" data-price="45.00">Extended Trip Fee — $45.00</option>
+            <option value="trip_premium" data-price="65.00">Premium Trip Fee — $65.00</option>
+          </select>
+          <div class="field-error" id="tripFeeError">Please select a trip fee.</div>
+        </div>
+      </div>
+
+      <!-- Add-Ons -->
+      <div class="card">
+        <p class="card-title">Add-Ons</p>
+        <div class="checkbox-group" id="addOnsList">
+          <div class="checkbox-item" id="addon-wrap-1">
+            <input type="checkbox" id="addon1" value="addon_antivirus" data-name="Antivirus Installation" data-price="29.99">
+            <div class="checkbox-label">
+              Antivirus Installation
+              <span class="addon-price">$29.99</span>
+            </div>
+          </div>
+          <div class="checkbox-item" id="addon-wrap-2">
+            <input type="checkbox" id="addon2" value="addon_backup" data-name="Data Backup Setup" data-price="19.99">
+            <div class="checkbox-label">
+              Data Backup Setup
+              <span class="addon-price">$19.99</span>
+            </div>
+          </div>
+          <div class="checkbox-item" id="addon-wrap-3">
+            <input type="checkbox" id="addon3" value="addon_cleanup" data-name="System Cleanup & Tune-Up" data-price="24.99">
+            <div class="checkbox-label">
+              System Cleanup & Tune-Up
+              <span class="addon-price">$24.99</span>
+            </div>
+          </div>
+          <div class="checkbox-item" id="addon-wrap-4">
+            <input type="checkbox" id="addon4" value="addon_network" data-name="Network Configuration" data-price="34.99">
+            <div class="checkbox-label">
+              Network Configuration
+              <span class="addon-price">$34.99</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notes -->
+      <div class="card">
+        <p class="card-title">Notes</p>
+        <div class="form-group">
+          <label for="invoiceNotes">Additional Notes</label>
+          <textarea id="invoiceNotes" placeholder="Enter any additional notes for this invoice..."></textarea>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="form-actions">
+        <button type="submit" class="btn btn--primary">
+          Review Invoice →
+        </button>
+      </div>
+
+    </form>
+  </div>
+
+  <footer class="site-footer">
+    Invoice Ninja Creator &mdash; Internal Tool
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
